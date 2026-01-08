@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Birthday Sanvi</title>
+
+<style>
+    * {
+        box-sizing: border-box;
+    }
+
+    body {
+        margin: 0;
+        overflow: hidden;
+        background: #fff6fb;
+        font-family: "Comic Sans MS", cursive, sans-serif;
+    }
+
+    /* 🌟 Stars */
+    .stars {
+        position: absolute;
+        top: 0;
+        width: 100%;
+        height: 25%;
+        background: url("stars.png") repeat-x;
+        background-size: auto 100%;
+        animation: starsMove 12s linear infinite;
+        z-index: 1;
+    }
+
+    @keyframes starsMove {
+        from { background-position-x: 0; }
+        to   { background-position-x: 1200px; }
+    }
+
+    /* 🎈 Balloons */
+    .balloon {
+        position: absolute;
+        height:40%;
+        
+        bottom: 10%;
+        width: 10%;
+        z-index: 0;
+    }
+
+    .balloon.left {
+        left: 2%;
+    }
+
+    .balloon.right {
+        right: 2%;
+        transform: scaleX(-1);
+    }
+
+    /* 🎂 Cake */
+    .cake {
+        position: absolute;
+        bottom: 8%;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 20%;
+        cursor: pointer;
+        z-index: 2;
+    }
+    
+    /* 💖 Floating stickers (general) */
+.sticker {
+    position: absolute;
+    width: 8%;
+    z-index: 3;
+    animation: float 4s ease-in-out infinite;
+}
+
+/* 🎁 Gifts */
+.gift.left {
+    left: 8%;
+    top: 35%;
+    transform: rotate(-8deg);
+}
+
+.gift.right {
+    right: 8%;
+    top: 35%;
+    transform: rotate(8deg);
+}
+
+
+/* 🌬️ Soft floating motion */
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0) rotate(var(--r, 0deg));
+    }
+    50% {
+        transform: translateY(-12px) rotate(var(--r, 0deg));
+    }
+}
+
+    /* 🎉 Confetti */
+    .confetti {
+        position: absolute;
+        width: 6px;
+        height: 6px;
+        background-color: hsl(var(--hue), 80%, 60%);
+        animation: explode 2.5s ease-out forwards;
+        z-index: 4;
+    }
+
+    @keyframes explode {
+        to {
+            transform: translate(var(--x), var(--y)) rotate(720deg);
+            opacity: 0;
+        }
+    }
+
+    /* 💖 Message */
+    .message {
+        position: absolute;
+        top: 45%;
+        width: 100%;
+        text-align: center;
+        font-size: 4rem;
+        color: #ff3f8e;
+        opacity: 0;
+        display: none;
+        animation: fadeIn 2s ease forwards;
+        z-index: 5;
+    }
+
+    @keyframes fadeIn {
+        to { opacity: 1; }
+    }
+</style>
+</head>
+
+<body>
+
+<!-- Decorations -->
+<div class="stars"></div>
+
+<img src="balloons.png" class="balloon left">
+<img src="balloons.png" class="balloon right">
+
+<img src="gift.png" class="sticker gift left">
+<img src="gift.png" class="sticker gift right">
+
+
+<!-- Cake -->
+<img src="cake.png" class="cake" id="cake">
+
+<!-- Message -->
+<div class="message" id="message">
+    HAPPY BIRTHDAY SANVI 🎉
+</div>
+
+<script>
+    const cake = document.getElementById("cake");
+    const message = document.getElementById("message");
+
+    cake.addEventListener("click", () => {
+
+        // Change cake image (candles blown)
+        cake.src = "cake_after.png";
+
+        // Confetti burst
+        createConfetti();
+
+        // Fade cake away
+        cake.style.transition = "opacity 1.5s ease";
+        cake.style.opacity = "0";
+
+        // Remove cake completely
+        setTimeout(() => {
+            cake.style.display = "none";
+        }, 1500);
+
+        // Show birthday message
+        message.style.display = "block";
+    });
+
+    function createConfetti() {
+        for (let i = 0; i < 200; i++) {
+            const piece = document.createElement("div");
+            piece.className = "confetti";
+
+            const x = (Math.random() - 0.5) * 900 + "px";
+            const y = (Math.random() - 0.5) * 700 + "px";
+            const hue = Math.random() * 360;
+
+            piece.style.left = "50%";
+            piece.style.top = "50%";
+            piece.style.setProperty("--x", x);
+            piece.style.setProperty("--y", y);
+            piece.style.setProperty("--hue", hue);
+
+            document.body.appendChild(piece);
+
+            setTimeout(() => piece.remove(), 3000);
+        }
+    }
+</script>
+
+</body>
+</html>
